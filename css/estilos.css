@@ -1,0 +1,382 @@
+/* =========================================
+   RESET Y BOX MODEL
+   Paleta de 4 colores:
+   1. #1a1a1d (Negro carbón)
+   2. #f4f4f4 (Gris claro)
+   3. #ffffff (Blanco)
+   4. #e63946 (Rojo deportivo)
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f4f4f4;
+    color: #1a1a1d;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.2rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 14px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.seccion {
+    padding: 40px 20px;
+}
+
+/* =========================================
+   ENCABEZADO Y MENÚ (POSITION STICKY + FLEXBOX)
+   ========================================= */
+
+header {
+    background-color: #1a1a1d;
+    border-bottom: 4px solid #e63946;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.barra-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+nav a:hover,
+nav a.activo {
+    background-color: #e63946;
+    color: #ffffff;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.btn {
+    display: inline-block;
+    background-color: #e63946;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: 2px solid #e63946;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background-color: #1a1a1d;
+    border-color: #1a1a1d;
+    color: #ffffff;
+}
+
+/* =========================================
+   INICIO: HERO Y TARJETAS (SELECTOR ID + FLEXBOX)
+   ========================================= */
+
+#hero {
+    background-color: #1a1a1d;
+    color: #ffffff;
+    padding: 50px 0;
+}
+
+.hero-contenido {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-texto {
+    flex: 1 1 320px;
+}
+
+.hero-imagen {
+    flex: 1 1 320px;
+}
+
+.hero-imagen img {
+    border: 3px solid #e63946;
+    border-radius: 6px;
+}
+
+.tarjetas-inicio {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #1a1a1d;
+    border-top: 4px solid #e63946;
+    border-radius: 6px;
+    padding: 20px;
+    flex: 1 1 250px;
+}
+
+.tarjeta h3 {
+    color: #e63946;
+}
+
+/* =========================================
+   NOSOTROS: BARRA LATERAL, LISTA Y TABLA
+   ========================================= */
+
+.layout-nosotros {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.contenido-principal {
+    flex: 2 1 520px;
+}
+
+.barra-lateral {
+    flex: 1 1 240px;
+    background-color: #ffffff;
+    border: 1px solid #1a1a1d;
+    border-left: 5px solid #e63946;
+    padding: 20px;
+    border-radius: 6px;
+    align-self: flex-start;
+}
+
+.lista-servicios {
+    margin: 0 0 25px 20px;
+}
+
+.lista-servicios li {
+    margin-bottom: 8px;
+}
+
+/* Pseudoclase estructural: resalta el primer elemento de la lista */
+.lista-servicios li:first-child {
+    font-weight: 600;
+    color: #e63946;
+}
+
+#tabla-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin-top: 10px;
+}
+
+#tabla-horarios th,
+#tabla-horarios td {
+    border: 1px solid #1a1a1d;
+    padding: 10px;
+    text-align: left;
+}
+
+#tabla-horarios thead th {
+    background-color: #1a1a1d;
+    color: #ffffff;
+}
+
+/* Pseudoclase estructural: colorea las filas pares de la tabla */
+#tabla-horarios tbody tr:nth-child(even) {
+    background-color: #f4f4f4;
+}
+
+/* =========================================
+   CATÁLOGO ADAPTABLE (FLEXBOX + POSITION RELATIVE/ABSOLUTE)
+   ========================================= */
+
+.intro-seccion {
+    margin-bottom: 24px;
+}
+
+.catalogo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tarjeta-catalogo {
+    background-color: #ffffff;
+    border: 1px solid #1a1a1d;
+    border-radius: 6px;
+    overflow: hidden;
+    flex: 1 1 250px;
+    position: relative;
+}
+
+.tarjeta-catalogo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.tarjeta-cuerpo {
+    padding: 16px;
+}
+
+.precio {
+    font-weight: 600;
+    color: #e63946;
+    margin-bottom: 0;
+}
+
+.etiqueta-popular {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #e63946;
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   CONTACTO: DOS COLUMNAS Y ADDRESS
+   ========================================= */
+
+.layout-contacto {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.columna-contacto {
+    flex: 1 1 300px;
+    background-color: #ffffff;
+    border: 1px solid #1a1a1d;
+    border-radius: 6px;
+    padding: 24px;
+}
+
+.datos-contacto {
+    font-style: normal;
+    margin-bottom: 20px;
+}
+
+.datos-contacto a {
+    color: #e63946;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.datos-contacto a:hover {
+    text-decoration: underline;
+}
+
+.lista-horarios {
+    margin: 0 0 20px 20px;
+}
+
+.redes-sociales {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.imagen-ubicacion {
+    width: 100%;
+    border: 2px solid #1a1a1d;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+
+footer {
+    background-color: #1a1a1d;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-top: 4px solid #e63946;
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   AJUSTE EN PANTALLAS PEQUEÑAS
+   ========================================= */
+
+@media (max-width: 600px) {
+    .barra-navegacion {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
